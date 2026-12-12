@@ -1,0 +1,740 @@
+/* Scoped styles for the 4 Hikki Pikki Adiwasi Hair Oil showcase sections.
+   Leaves global :root variables and .hero-* styles untouched. */
+
+.hp-showcase-root {
+  background-color: #f7f3e6;
+  color: #1c261b;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.hp-eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #5d5746;
+}
+
+.hp-eyebrow-rule::before,
+.hp-eyebrow-rule::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background-color: rgba(93, 87, 70, 0.45);
+}
+
+.hp-eyebrow-rule--light {
+  color: #d6ba78;
+}
+
+.hp-eyebrow-rule--light::before,
+.hp-eyebrow-rule--light::after {
+  background-color: rgba(214, 186, 120, 0.45);
+}
+
+/* =========================================================
+   SECTION 1: BRAND SHOWCASE
+   ========================================================= */
+.hp-brand-showcase {
+  position: relative;
+  overflow: hidden;
+  background-color: #f3ecda;
+  min-height: 620px;
+  display: flex;
+  align-items: stretch;
+}
+
+.hp-showcase-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% center;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hp-showcase-left-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(247, 242, 228, 0.96) 0%,
+    rgba(247, 242, 228, 0.86) 30%,
+    rgba(247, 242, 228, 0.16) 52%,
+    rgba(247, 242, 228, 0) 68%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hp-showcase-top-blend {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(64px, 9vw, 120px);
+  background: linear-gradient(
+    to bottom,
+    #f3ecda 0%,
+    rgba(243, 236, 218, 0.58) 44%,
+    rgba(243, 236, 218, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hp-brand-showcase-bg {
+  position: relative;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(310px, 1.02fr) minmax(280px, 1fr) minmax(235px, 0.62fr);
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  z-index: 2;
+}
+
+.hp-brand-left {
+  position: relative;
+  z-index: 3;
+  max-width: 470px;
+}
+
+.hp-brand-title {
+  margin: 0.75rem 0 1.1rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.4rem, 4.2vw, 3.7rem);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  color: #1b2519;
+}
+
+.hp-brand-desc {
+  margin: 0 0 1.75rem;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.62;
+  color: #3d4337;
+}
+
+.hp-feature-circles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+  max-width: 420px;
+}
+
+.hp-feature-circle-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+}
+
+.hp-feature-circle-ring {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  border: 1.5px solid #b5ab92;
+  background: rgba(255, 252, 244, 0.76);
+  display: grid;
+  place-items: center;
+  color: #2c3e26;
+  box-shadow: 0 4px 12px rgba(28, 38, 27, 0.06);
+}
+
+.hp-feature-circle-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #242d21;
+}
+
+.hp-order-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 0.7rem 0.65rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #173820 0%, #0b2011 100%);
+  border: 1.5px solid rgba(212, 175, 85, 0.55);
+  box-shadow: 0 14px 28px rgba(11, 32, 17, 0.28);
+  color: #faf6eb;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hp-order-pill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(11, 32, 17, 0.36);
+}
+
+.hp-order-pill-icon {
+  display: grid;
+  place-items: center;
+  color: #f4edd9;
+}
+
+.hp-order-pill-copy {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.hp-order-pill-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(246, 240, 224, 0.82);
+  letter-spacing: 0.03em;
+}
+
+.hp-order-pill-main {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.hp-order-pill-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3cf68 0%, #cc9631 100%);
+  color: #182314;
+  display: grid;
+  place-items: center;
+  margin-left: 0.25rem;
+  flex-shrink: 0;
+}
+
+.hp-brand-center-spacer {
+  min-height: 440px;
+  pointer-events: none;
+}
+
+.hp-mobile-bottle-frame {
+  display: none;
+}
+
+.hp-brand-right-panel {
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(180deg, rgba(16, 43, 24, 0.94) 0%, rgba(10, 29, 16, 0.96) 100%);
+  border: 1px solid rgba(214, 180, 96, 0.36);
+  border-radius: 20px;
+  padding: 1.5rem 1.35rem;
+  box-shadow: 0 20px 44px rgba(8, 23, 13, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.hp-benefit-row {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.hp-benefit-gold-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1.5px solid #d6b25e;
+  background: rgba(214, 178, 94, 0.09);
+  display: grid;
+  place-items: center;
+  color: #e9ca7a;
+  flex-shrink: 0;
+}
+
+.hp-benefit-row-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #f6f1e4;
+}
+
+/* =========================================================
+   SECTION 2: TRUST BAR
+   ========================================================= */
+.hp-trust-bar {
+  background: linear-gradient(180deg, #0d2a16 0%, #081c0e 100%);
+  color: #f6f1e4;
+  border-top: 1px solid rgba(214, 180, 96, 0.24);
+  border-bottom: 1px solid rgba(214, 180, 96, 0.24);
+  padding: 1.65rem clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.hp-trust-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.hp-trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.hp-trust-icon {
+  color: #e2be67;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.hp-trust-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.hp-trust-value {
+  font-size: clamp(1.05rem, 1.5vw, 1.32rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.hp-trust-label {
+  font-size: 0.82rem;
+  color: rgba(246, 241, 228, 0.82);
+}
+
+/* =========================================================
+   SECTION 3: KEY INGREDIENTS
+   ========================================================= */
+.hp-ingredients-section {
+  background-color: #f8f4e8;
+  padding: clamp(3.75rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(3rem, 5vw, 4.25rem);
+  text-align: center;
+}
+
+.hp-ingredients-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.hp-ingredients-title {
+  margin: 0.65rem 0 0.75rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  color: #1c261b;
+  line-height: 1.08;
+}
+
+.hp-ingredients-subtitle {
+  margin: 0 auto 3rem;
+  max-width: 34rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #4f5448;
+}
+
+.hp-ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: start;
+}
+
+.hp-ingredient-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.hp-ingredient-circle {
+  width: 100%;
+  max-width: 156px;
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: #ede5d1;
+  border: 1px solid rgba(173, 152, 108, 0.28);
+  box-shadow: 0 10px 24px rgba(32, 36, 25, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hp-ingredient-card:hover .hp-ingredient-circle {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(32, 36, 25, 0.14);
+}
+
+.hp-ingredient-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hp-ingredient-name {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #212a1f;
+}
+
+/* =========================================================
+   SECTION 4: PRODUCT PURCHASE SHOWCASE
+   ========================================================= */
+.hp-purchase-section {
+  background-color: #f8f4e8;
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem) clamp(4.5rem, 8vw, 6.5rem);
+}
+
+.hp-purchase-card {
+  max-width: 1240px;
+  margin: 0 auto;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #071b0d 0%, #0d2d17 50%, #081e0f 100%);
+  border: 1px solid rgba(214, 180, 96, 0.3);
+  box-shadow: 0 28px 60px rgba(8, 22, 12, 0.24);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.92fr) minmax(300px, 1.15fr) minmax(240px, 0.85fr);
+  align-items: center;
+  color: #f6f1e4;
+}
+
+.hp-purchase-visual {
+  position: relative;
+  height: 100%;
+  min-height: 310px;
+  background: #07190c;
+}
+
+.hp-purchase-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 25, 12, 0) 68%, #0a2413 100%);
+  pointer-events: none;
+}
+
+.hp-purchase-img {
+  width: 100%;
+  height: 100%;
+  min-height: 310px;
+  max-height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+.hp-purchase-details {
+  padding: clamp(1.75rem, 3vw, 2.75rem) clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+.hp-purchase-title {
+  margin: 0.65rem 0 0.75rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.85rem, 2.8vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: #ffffff;
+}
+
+.hp-purchase-desc {
+  margin: 0 0 1.4rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(246, 241, 228, 0.82);
+}
+
+.hp-purchase-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.hp-purchase-price-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(232, 193, 90, 0.16);
+  border: 1px solid rgba(232, 193, 90, 0.48);
+  color: #f2d27a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.hp-purchase-volume {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(246, 241, 228, 0.78);
+}
+
+.hp-purchase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hp-btn-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.65rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f5d26a 0%, #d49d35 100%);
+  color: #191306;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(212, 157, 53, 0.25);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.hp-btn-buy:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.hp-btn-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f6f1e4;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid rgba(224, 189, 102, 0.58);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hp-btn-cart:hover {
+  background: rgba(224, 189, 102, 0.12);
+  border-color: #e8c15a;
+}
+
+.hp-purchase-feedback {
+  margin: 0.95rem 0 0;
+  font-size: 0.84rem;
+  color: #efd27d;
+}
+
+.hp-purchase-checklist {
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 2.5vw, 2.25rem);
+  border-left: 1px solid rgba(214, 180, 96, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+}
+
+.hp-checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #f3ede0;
+}
+
+.hp-check-icon-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1.25px solid #d9b55f;
+  background: rgba(217, 181, 95, 0.1);
+  color: #e9c977;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1080px) {
+  .hp-showcase-backdrop-img,
+  .hp-showcase-left-fade {
+    display: none;
+  }
+
+  .hp-brand-showcase-bg {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hp-brand-center-spacer {
+    display: none;
+  }
+
+  .hp-mobile-bottle-frame {
+    display: block;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(196, 162, 89, 0.3);
+    box-shadow: 0 18px 40px rgba(24, 34, 21, 0.18);
+  }
+
+  .hp-mobile-bottle-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 68% center;
+    display: block;
+  }
+
+  .hp-brand-right-panel {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hp-ingredients-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+  }
+
+  .hp-purchase-card {
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  .hp-purchase-checklist {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid rgba(214, 180, 96, 0.2);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hp-brand-showcase-bg {
+    grid-template-columns: 1fr;
+  }
+
+  .hp-brand-left {
+    max-width: 100%;
+  }
+
+  .hp-feature-circles {
+    max-width: 100%;
+    gap: 0.55rem;
+  }
+
+  .hp-feature-circle-ring {
+    width: 50px;
+    height: 50px;
+  }
+
+  .hp-brand-right-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .hp-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+  }
+
+  .hp-trust-item {
+    justify-content: flex-start;
+  }
+
+  .hp-ingredients-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hp-purchase-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hp-purchase-visual::after {
+    background: linear-gradient(180deg, rgba(7, 25, 12, 0) 68%, #0a2413 100%);
+  }
+
+  .hp-purchase-checklist {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.hp-site-footer {
+  background: linear-gradient(180deg, #0b2413 0%, #07170c 100%);
+  border-top: 1px solid rgba(214, 180, 96, 0.25);
+  padding: clamp(2.5rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 3.5rem);
+  color: #f6f1e4;
+}
+
+.hp-footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+}
+
+.hp-footer-logo {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+}
+
+.hp-footer-brand-name {
+  margin: 0.25rem 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 600;
+  color: #f4ebd3;
+  letter-spacing: 0.02em;
+}
+
+.hp-footer-tagline {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(246, 241, 228, 0.72);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 1024px) {
+  .hp-footer-logo {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hp-footer-logo {
+    width: 82px;
+    height: 82px;
+  }
+}
