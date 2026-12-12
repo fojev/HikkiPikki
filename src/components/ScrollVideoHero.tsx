@@ -9,7 +9,8 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 const DEFAULT_FRAME_COUNT = 120;
 const DEFAULT_FPS = 30;
 const FETCH_CONCURRENCY = 4;
-const DECODE_LOOKAHEAD_RADIUS = 18;
+const DECODE_CONCURRENCY = 2;
+const DECODE_LOOKAHEAD_RADIUS = 36;
 
 type DecodedFrame = ImageBitmap | HTMLImageElement;
 
@@ -117,10 +118,11 @@ export function ScrollVideoHero({
     let lastExactDrawnIndex = -1;
     let lastRenderedIndex = -1;
     let decodedCount = 0;
+    let activeDecodeWorkers = 0;
 
     const isCompactViewport =
       window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
-    const maxDecodedBitmaps = isCompactViewport ? 48 : 80;
+    const maxDecodedBitmaps = isCompactViewport ? 48 : 84;
 
     const abortController = new AbortController();
     const frameBlobs: Array<Blob | null> = new Array(frameCount).fill(null);
@@ -140,7 +142,9 @@ export function ScrollVideoHero({
 
     const syncCanvasSize = () => {
       const rect = section.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      // Match source 1440px resolution ceiling on desktop so drawImage avoids costly upsampling
+      const maxDpr = rect.width >= 1280 ? 1 : 1.5;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       const nextWidth = Math.max(1, Math.round(rect.width * dpr));
       const nextHeight = Math.max(1, Math.round(rect.height * dpr));
 
@@ -241,12 +245,28 @@ export function ScrollVideoHero({
       }
     };
 
-    const decodeFromCachedBlob = async (index: number) => {
-      if (isDisposed || frames[index] || decodeInFlight.has(index)) {
-        return;
+    const pickNextFrameToDecode = (): number => {
+      if (frameBlobs[targetFrameIndex] && !frames[targetFrameIndex] && !decodeInFlight.has(targetFrameIndex)) {
+        return targetFrameIndex;
       }
+
+      for (let offset = 1; offset <= DECODE_LOOKAHEAD_RADIUS; offset++) {
+        const next = targetFrameIndex + offset;
+        if (next < frameCount && frameBlobs[next] && !frames[next] && !decodeInFlight.has(next)) {
+          return next;
+        }
+        const prev = targetFrameIndex - offset;
+        if (prev >= 0 && frameBlobs[prev] && !frames[prev] && !decodeInFlight.has(prev)) {
+          return prev;
+        }
+      }
+
+      return -1;
+    };
+
+    const decodeOne = async (index: number) => {
       const blob = frameBlobs[index];
-      if (!blob) {
+      if (!blob || isDisposed || frames[index] || decodeInFlight.has(index)) {
         return;
       }
 
@@ -259,6 +279,7 @@ export function ScrollVideoHero({
           }
           return;
         }
+
         if (!frames[index]) {
           frames[index] = decoded;
           decodedCount++;
@@ -277,22 +298,24 @@ export function ScrollVideoHero({
       }
     };
 
-    const ensureNearbyDecoded = () => {
-      if (isDisposed) {
-        return;
-      }
-      if (frameBlobs[targetFrameIndex] && !frames[targetFrameIndex]) {
-        void decodeFromCachedBlob(targetFrameIndex);
-      }
-      for (let offset = 1; offset <= DECODE_LOOKAHEAD_RADIUS; offset++) {
-        const next = targetFrameIndex + offset;
-        if (next < frameCount && frameBlobs[next] && !frames[next]) {
-          void decodeFromCachedBlob(next);
+    const kickDecodeQueue = () => {
+      while (!isDisposed && activeDecodeWorkers < DECODE_CONCURRENCY) {
+        const nextIndex = pickNextFrameToDecode();
+        if (nextIndex === -1) {
+          break;
         }
-        const prev = targetFrameIndex - offset;
-        if (prev >= 0 && frameBlobs[prev] && !frames[prev]) {
-          void decodeFromCachedBlob(prev);
-        }
+        activeDecodeWorkers++;
+        void (async () => {
+          try {
+            let current = nextIndex;
+            while (!isDisposed && current !== -1) {
+              await decodeOne(current);
+              current = pickNextFrameToDecode();
+            }
+          } finally {
+            activeDecodeWorkers--;
+          }
+        })();
       }
     };
 
@@ -337,12 +360,10 @@ export function ScrollVideoHero({
         frameBlobs[index] = blob;
         fetchStates[index] = 'ready';
 
-        // Immediately decode if within the active sliding window or needed for initial paint
-        if (
-          Math.abs(index - targetFrameIndex) <= Math.floor(maxDecodedBitmaps * 0.5) ||
-          lastRenderedIndex === -1
-        ) {
-          await decodeFromCachedBlob(index);
+        if (index === 0 && lastRenderedIndex === -1) {
+          await decodeOne(0);
+        } else if (Math.abs(index - targetFrameIndex) <= DECODE_LOOKAHEAD_RADIUS) {
+          kickDecodeQueue();
         }
         return true;
       } catch {
@@ -391,6 +412,7 @@ export function ScrollVideoHero({
             scrub: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            refreshPriority: 10,
             onUpdate: (self) => {
               const clampedProgress = Math.min(Math.max(self.progress, 0), 1);
               const nextFrame = Math.min(
@@ -400,10 +422,8 @@ export function ScrollVideoHero({
 
               if (nextFrame !== targetFrameIndex) {
                 targetFrameIndex = nextFrame;
-                // GSAP onUpdate already runs inside GSAP's requestAnimationFrame ticker,
-                // so drawing immediately prevents +1 frame lag and stale rAF overwrites.
                 drawFrameNow();
-                ensureNearbyDecoded();
+                kickDecodeQueue();
               }
             },
           },
@@ -455,6 +475,10 @@ export function ScrollVideoHero({
           );
         }
       }, section);
+
+      // Re-sort and sync downstream ScrollTriggers after async pin creation
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
     };
 
     const resizeObserver = new ResizeObserver(() => {
